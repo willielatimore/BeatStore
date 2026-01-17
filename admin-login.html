@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - BeatStore</title>
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="admin-login.css">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+    <!-- Simple Background -->
+    <div class="login-bg">
+        <div class="bg-gradient-1"></div>
+        <div class="bg-gradient-2"></div>
+    </div>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        <!-- Security Badge -->
+        <div class="security-badge">
+            <i class="bi bi-shield-check"></i>
+            <span>Secure Admin Access</span>
+        </div>
+
+        <!-- Login Card -->
+        <div class="login-card">
+            <!-- Logo -->
+            <div class="login-logo-section">
+                <div class="dj-logo"></div>
+                <h1 class="brand-text">BEAT<span class="text-neon">STORE</span></h1>
+                <p class="login-subtitle">Administrator Access</p>
+            </div>
+
+            <!-- Login Form -->
+            <form class="login-form" id="adminLoginForm">
+                <!-- Username -->
+                <div class="form-group">
+                    <label class="form-label" for="adminUsername">
+                        <i class="bi bi-person-circle"></i> Username
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-person"></i>
+                        </span>
+                        <input type="text" 
+                               class="form-control" 
+                               id="adminUsername" 
+                               placeholder="Enter admin username"
+                               required
+                               autocomplete="username">
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label class="form-label" for="adminPassword">
+                        <i class="bi bi-key"></i> Password
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-lock"></i>
+                        </span>
+                        <input type="password" 
+                               class="form-control" 
+                               id="adminPassword" 
+                               placeholder="Enter admin password"
+                               required
+                               autocomplete="current-password">
+                        <button class="btn btn-outline-secondary" 
+                                type="button" 
+                                id="togglePassword">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Security Token -->
+                <div class="form-group" id="securityTokenSection">
+                    <label class="form-label" for="securityToken">
+                        <i class="bi bi-shield-lock"></i> Security Token
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-key-fill"></i>
+                        </span>
+                        <input type="text" 
+                               class="form-control" 
+                               id="securityToken" 
+                               placeholder="Enter 2FA token"
+                               maxlength="6">
+                    </div>
+                    <small class="text-muted">Only required for enhanced security mode</small>
+                </div>
+
+                <!-- Options -->
+                <div class="form-group">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="rememberMe">
+                        <label class="form-check-label" for="rememberMe">
+                            Remember this device
+                        </label>
+                    </div>
+                    <div class="form-check mt-2">
+                        <input class="form-check-input" type="checkbox" id="enable2FA">
+                        <label class="form-check-label" for="enable2FA">
+                            Enable two-factor authentication
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="btn btn-neon-lg w-100" id="loginBtn">
+                    <i class="bi bi-box-arrow-in-right"></i> Login to Admin Panel
+                </button>
+
+                <!-- Alerts -->
+                <div class="alert alert-danger mt-3 d-none" id="loginError">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <span id="errorMessage">Invalid credentials</span>
+                </div>
+
+                <div class="alert alert-info mt-3 d-none" id="loginInfo">
+                    <i class="bi bi-info-circle"></i>
+                    <span id="infoMessage"></span>
+                </div>
+            </form>
+
+            <!-- Support -->
+            <div class="support-info">
+                <p class="small text-muted mb-2">
+                    <i class="bi bi-headset"></i> Need help? Contact system administrator
+                </p>
+                <a href="mailto:admin@beatstore.com" class="text-neon">
+                    admin@beatstore.com
+                </a>
+            </div>
+        </div>
+
+        <!-- Session Info -->
+        <div class="session-info">
+            <p class="small text-muted">
+                <i class="bi bi-clock-history"></i> Session timeout: 30 minutes
+            </p>
+        </div>
+    </div>
+
+    <!-- Demo Reset Button -->
+    <button class="demo-reset-btn" onclick="resetDemo()">
+        <i class="bi bi-arrow-clockwise"></i> Reset Demo
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="admin-auth.js"></script>
+</body>
+</html>

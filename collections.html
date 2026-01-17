@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections - BeatStore DJ Skins</title>
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="collections.css">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation (Same as index.html) -->
+    <!-- Navigation with Hamburger Menu -->
+<nav class="navbar navbar-expand-lg navbar-dark dj-navbar fixed-top">
+    <div class="container">
+        <!-- Brand Logo -->
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <div class="dj-logo"></div>
+            <span class="brand-text">BEAT<span class="text-neon">STORE</span></span>
+        </a>
+        
+        <!-- Mobile Hamburger Button -->
+        <button class="navbar-toggler border-neon" type="button" 
+                data-bs-toggle="collapse" 
+                data-bs-target="#navbarMain"
+                aria-controls="navbarMain" 
+                aria-expanded="false" 
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <!-- Collapsible Navigation Content -->
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <!-- Navigation Links -->
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="bi bi-house d-lg-none"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="collections.html">
+                        <i class="bi bi-collection d-lg-none"></i> Collections
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" 
+                       data-bs-toggle="dropdown" 
+                       aria-expanded="false">
+                        <i class="bi bi-shop d-lg-none"></i> Shop
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark">
+                        <li><a class="dropdown-item" href="index.html#featured">Featured Skins</a></li>
+                        <li><a class="dropdown-item" href="index.html#trending">Trending Now</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" data-filter="controller"><i class="bi bi-turntable"></i> Controllers</a></li>
+                        <li><a class="dropdown-item" href="#" data-filter="mixer"><i class="bi bi-sliders"></i> Mixers</a></li>
+                        <li><a class="dropdown-item" href="#" data-filter="headphones"><i class="bi bi-headphones"></i> Headphones</a></li>
+                        <li><a class="dropdown-item" href="#" data-filter="laptop"><i class="bi bi-laptop"></i> Laptop Skins</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#artists">
+                        <i class="bi bi-person-badge d-lg-none"></i> Artist Series
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-tags d-lg-none"></i> Sale
+                        <span class="badge bg-danger ms-1">30% OFF</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <!-- Action Buttons (Cart, Wishlist, etc.) -->
+            <div class="d-flex flex-column flex-lg-row gap-2 my-3 my-lg-0">
+                <a href="#" class="btn btn-outline-neon position-relative">
+                    <i class="bi bi-heart"></i>
+                    <span class="badge bg-danger position-absolute top-0 start-100 translate-middle" id="wishlistCount">0</span>
+                    <span class="d-lg-none ms-2">Wishlist</span>
+                </a>
+                <a href="cart.html" class="btn btn-neon position-relative">
+                    <i class="bi bi-cart3"></i> Cart
+                    <span class="badge bg-danger position-absolute top-0 start-100 translate-middle" id="cartCount">0</span>
+                </a>
+                <a href="admin-login.html" class="btn btn-outline-neon">
+                    <i class="bi bi-shield-lock"></i>
+                    <span class="d-lg-none ms-2">Admin</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Bottom Navigation (Optional) -->
+<div class="mobile-bottom-nav d-lg-none">
+    <div class="container">
+        <div class="mobile-nav-items">
+            <a href="index.html" class="mobile-nav-item active">
+                <i class="bi bi-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="collections.html" class="mobile-nav-item">
+                <i class="bi bi-collection"></i>
+                <span>Collections</span>
+            </a>
+            <a href="cart.html" class="mobile-nav-item">
+                <i class="bi bi-cart3"></i>
+                <span>Cart</span>
+                <span class="mobile-badge" id="mobileCartCount">0</span>
+            </a>
+            <a href="#" class="mobile-nav-item">
+                <i class="bi bi-search"></i>
+                <span>Search</span>
+            </a>
+            <a href="#" class="mobile-nav-item">
+                <i class="bi bi-person"></i>
+                <span>Account</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+    <!-- Hero Section -->
+    <section class="collections-hero">
+        <div class="container">
+            <div class="row align-items-center min-vh-80">
+                <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+                    <h1 class="display-3 fw-bold mb-4">
+                        EXPLORE OUR <span class="text-neon">COLLECTIONS</span>
+                    </h1>
+                    <p class="lead mb-4">Discover curated collections of premium DJ skins, organized by style, gear type, and theme. Find the perfect look for your setup.</p>
+                    <div class="hero-stats">
+                        <div class="row justify-content-center">
+                            <div class="col-4 col-md-2">
+                                <h3 class="fw-bold">8+</h3>
+                                <p class="text-muted">Collections</p>
+                            </div>
+                            <div class="col-4 col-md-2">
+                                <h3 class="fw-bold">200+</h3>
+                                <p class="text-muted">Unique Skins</p>
+                            </div>
+                            <div class="col-4 col-md-2">
+                                <h3 class="fw-bold">15+</h3>
+                                <p class="text-muted">Gear Types</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections Grid -->
+    <section class="collections-grid py-5">
+        <div class="container">
+            <!-- Featured Collections -->
+            <div class="section-header mb-5">
+                <h2 class="section-title">Featured <span class="text-neon">Collections</span></h2>
+                <p class="section-subtitle">Our most popular curated sets</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Neon Glow Collection -->
+                <div class="col-lg-6" data-aos="fade-up">
+                    <div class="collection-card featured">
+                        <div class="collection-image">
+                            <img src="https://images.unsplash.com/photo-1594623930572-300a3011d9ae?w=800&auto=format&fit=crop&q=80" 
+                                 alt="Neon Glow Collection" class="img-fluid">
+                            <div class="collection-badge">MOST POPULAR</div>
+                            <div class="collection-overlay">
+                                <div class="collection-content">
+                                    <h3 class="collection-title">Neon Glow Series</h3>
+                                    <p class="collection-description">Vibrant UV-reactive skins that glow under blacklight. Perfect for club performances.</p>
+                                    <div class="collection-stats">
+                                        <span class="stat-item"><i class="bi bi-box"></i> 24 Skins</span>
+                                        <span class="stat-item"><i class="bi bi-star"></i> 4.9 Rating</span>
+                                        <span class="stat-item"><i class="bi bi-cart"></i> 500+ Sold</span>
+                                    </div>
+                                    <a href="#neon-glow" class="btn btn-neon">View Collection</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carbon Elite Collection -->
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="collection-card">
+                        <div class="collection-image">
+                            <img src="https://images.unsplash.com/photo-1524234107056-1c8f06e0793c?w=800&auto=format&fit=crop&q=80" 
+                                 alt="Carbon Elite Collection" class="img-fluid">
+                            <div class="collection-badge">PREMIUM</div>
+                            <div class="collection-overlay">
+                                <div class="collection-content">
+                                    <h3 class="collection-title">Carbon Elite</h3>
+                                    <p class="collection-description">3D-textured carbon fiber skins with anti-slip surface. Professional grade.</p>
+                                    <div class="collection-stats">
+                                        <span class="stat-item"><i class="bi bi-box"></i> 18 Skins</span>
+                                        <span class="stat-item"><i class="bi bi-star"></i> 4.8 Rating</span>
+                                        <span class="stat-item"><i class="bi bi-cart"></i> 320+ Sold</span>
+                                    </div>
+                                    <a href="#carbon-elite" class="btn btn-neon">View Collection</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- All Collections -->
+            <div class="section-header mt-5 mb-4">
+                <h3 class="section-title">All <span class="text-neon">Collections</span></h3>
+                <p class="section-subtitle">Browse all our curated skin sets</p>
+            </div>
+            
+            <!-- Collection Filters -->
+            <div class="collections-filters mb-5">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <div class="filter-tags">
+                            <button class="filter-tag active" data-filter="all">All</button>
+                            <button class="filter-tag" data-filter="new">New</button>
+                            <button class="filter-tag" data-filter="popular">Popular</button>
+                            <button class="filter-tag" data-filter="premium">Premium</button>
+                            <button class="filter-tag" data-filter="limited">Limited</button>
+                            <button class="filter-tag" data-filter="budget">Budget</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select bg-dark border-neon" id="sortCollections">
+                            <option value="popular">Most Popular</option>
+                            <option value="newest">Newest First</option>
+                            <option value="name">Name A-Z</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Collections Grid -->
+            <div class="row g-4" id="collectionsContainer">
+                <!-- Collections will be loaded by JavaScript -->
+                <div class="col-12 text-center py-5">
+                    <div class="spinner-border text-neon" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Loading collections...</p>
+                </div>
+            </div>
+            
+            <!-- Load More -->
+            <div class="text-center mt-5">
+                <button class="btn btn-outline-neon" id="loadMoreCollections">
+                    <i class="bi bi-arrow-clockwise"></i> Load More Collections
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Types -->
+    <section class="collection-types py-5 bg-dark">
+        <div class="container">
+            <div class="section-header mb-5">
+                <h2 class="section-title">Browse by <span class="text-neon">Gear Type</span></h2>
+                <p class="section-subtitle">Find skins for your specific equipment</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-3 col-6" data-aos="fade-up">
+                    <a href="#controllers" class="type-card">
+                        <div class="type-icon">
+                            <i class="bi bi-turntable"></i>
+                        </div>
+                        <h5>Controllers</h5>
+                        <p class="text-muted">Pioneer, Denon, Numark</p>
+                        <span class="type-count">85 Skins</span>
+                    </a>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <a href="#mixers" class="type-card">
+                        <div class="type-icon">
+                            <i class="bi bi-sliders"></i>
+                        </div>
+                        <h5>Mixers</h5>
+                        <p class="text-muted">Allen & Heath, Pioneer, Rane</p>
+                        <span class="type-count">64 Skins</span>
+                    </a>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <a href="#headphones" class="type-card">
+                        <div class="type-icon">
+                            <i class="bi bi-headphones"></i>
+                        </div>
+                        <h5>Headphones</h5>
+                        <p class="text-muted">Technics, Sony, Sennheiser</p>
+                        <span class="type-count">42 Skins</span>
+                    </a>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                    <a href="#laptops" class="type-card">
+                        <div class="type-icon">
+                            <i class="bi bi-laptop"></i>
+                        </div>
+                        <h5>Laptop Skins</h5>
+                        <p class="text-muted">MacBook, Windows, Gaming</p>
+                        <span class="type-count">38 Skins</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="new-collections py-5">
+        <div class="container">
+            <div class="section-header mb-5">
+                <h2 class="section-title">New <span class="text-neon">Arrivals</span></h2>
+                <p class="section-subtitle">Fresh collections added recently</p>
+            </div>
+            
+            <div class="row g-4" id="newCollections">
+                <!-- New collections will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="collections-cta py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <div class="cta-card">
+                        <h2 class="cta-title">Can't Find What You Need?</h2>
+                        <p class="cta-text">We create custom collections for DJ crews, venues, and special events. Get matching skins for your entire team.</p>
+                        <div class="cta-buttons">
+                            <button class="btn btn-neon-lg" data-bs-toggle="modal" data-bs-target="#customCollectionModal">
+                                <i class="bi bi-stars"></i> Request Custom Collection
+                            </button>
+                            <a href="contact.html" class="btn btn-outline-neon-lg">
+                                <i class="bi bi-chat"></i> Contact Our Designers
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer class="dj-footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-brand d-flex align-items-center mb-3">
+                        <div class="dj-logo-sm"></div>
+                        <span class="brand-text">BEAT<span class="text-neon">STORE</span></span>
+                    </div>
+                    <p class="text-muted">Premium DJ skins and custom gear customization.</p>
+                    <div class="social-links mt-4">
+                        <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-6 mb-4">
+                    <h5 class="footer-title">Collections</h5>
+                    <ul class="footer-links">
+                        <li><a href="#neon">Neon Glow</a></li>
+                        <li><a href="#carbon">Carbon Elite</a></li>
+                        <li><a href="#retro">Retro Wave</a></li>
+                        <li><a href="#artist">Artist Series</a></li>
+                        <li><a href="#limited">Limited Edition</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6 mb-4">
+                    <h5 class="footer-title">Support</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Installation Guide</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <p class="text-muted">Get exclusive access to new collections and DJ tips.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control bg-dark border-neon" placeholder="Your email">
+                        <button class="btn btn-neon">Subscribe</button>
+                    </div>
+                    <p class="small text-muted">By subscribing you agree to our Privacy Policy</p>
+                </div>
+            </div>
+            <hr class="border-neon">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2026 BeatStore. All rights reserved. Designed by WilliTech.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa" height="30" class="me-2">
+                    <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="Mastercard" height="30" class="me-2">
+                    <img src="https://img.icons8.com/color/48/000000/paypal.png" alt="PayPal" height="30" class="me-2">
+                    <img src="https://img.icons8.com/color/48/000000/apple-pay.png" alt="Apple Pay" height="30">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Collection Modal -->
+    <div class="modal fade" id="customCollectionModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-dark">
+                <div class="modal-header border-neon">
+                    <h5 class="modal-title">Custom Collection Request</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="customCollectionForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Your Name *</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Email *</label>
+                                    <input type="email" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Organization/Team</label>
+                                    <input type="text" class="form-control" placeholder="DJ crew, venue, brand, etc.">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Collection Size</label>
+                                    <select class="form-select" required>
+                                        <option value="">Select size</option>
+                                        <option value="small">Small (1-5 skins)</option>
+                                        <option value="medium">Medium (6-15 skins)</option>
+                                        <option value="large">Large (16-30 skins)</option>
+                                        <option value="custom">Custom (30+ skins)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Budget Range</label>
+                                    <select class="form-select" required>
+                                        <option value="">Select budget</option>
+                                        <option value="budget">Budget ($200-$500)</option>
+                                        <option value="standard">Standard ($500-$1500)</option>
+                                        <option value="premium">Premium ($1500-$5000)</option>
+                                        <option value="enterprise">Enterprise ($5000+)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Timeline</label>
+                                    <select class="form-select" required>
+                                        <option value="">Select timeline</option>
+                                        <option value="urgent">Urgent (1-2 weeks)</option>
+                                        <option value="standard">Standard (3-4 weeks)</option>
+                                        <option value="flexible">Flexible (1-2 months)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Collection Description *</label>
+                            <textarea class="form-control" rows="4" placeholder="Describe your vision, theme, colors, and any specific requirements..." required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Upload Inspiration/References</label>
+                            <input type="file" class="form-control" accept="image/*,.pdf,.zip" multiple>
+                            <small class="text-muted">You can upload images, mood boards, or design files</small>
+                        </div>
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i> Our design team will contact you within 24-48 hours to discuss your custom collection.
+                        </div>
+                        <button type="submit" class="btn btn-neon w-100">
+                            <i class="bi bi-send"></i> Submit Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="collections.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+</body>
+</html>

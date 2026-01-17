@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - BeatStore</title>
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cart.css">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation (Same as index.html) -->
+    <!-- Navigation with Hamburger Menu -->
+<nav class="navbar navbar-expand-lg navbar-dark dj-navbar fixed-top">
+    <div class="container">
+        <!-- Brand Logo -->
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <div class="dj-logo"></div>
+            <span class="brand-text">BEAT<span class="text-neon">STORE</span></span>
+        </a>
+        
+        <!-- Mobile Hamburger Button -->
+        <button class="navbar-toggler border-neon" type="button" 
+                data-bs-toggle="collapse" 
+                data-bs-target="#navbarMain"
+                aria-controls="navbarMain" 
+                aria-expanded="false" 
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <!-- Collapsible Navigation Content -->
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <!-- Navigation Links -->
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="bi bi-house d-lg-none"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="collections.html">
+                        <i class="bi bi-collection d-lg-none"></i> Collections
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" 
+                       data-bs-toggle="dropdown" 
+                       aria-expanded="false">
+                        <i class="bi bi-shop d-lg-none"></i> Shop
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark">
+                        <li><a class="dropdown-item" href="index.html#featured">Featured Skins</a></li>
+                        <li><a class="dropdown-item" href="index.html#trending">Trending Now</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" data-filter="controller"><i class="bi bi-turntable"></i> Controllers</a></li>
+                        <li><a class="dropdown-item" href="#" data-filter="mixer"><i class="bi bi-sliders"></i> Mixers</a></li>
+                        <li><a class="dropdown-item" href="#" data-filter="headphones"><i class="bi bi-headphones"></i> Headphones</a></li>
+                        <li><a class="dropdown-item" href="#" data-filter="laptop"><i class="bi bi-laptop"></i> Laptop Skins</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#artists">
+                        <i class="bi bi-person-badge d-lg-none"></i> Artist Series
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-tags d-lg-none"></i> Sale
+                        <span class="badge bg-danger ms-1">30% OFF</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <!-- Action Buttons (Cart, Wishlist, etc.) -->
+            <div class="d-flex flex-column flex-lg-row gap-2 my-3 my-lg-0">
+                <a href="#" class="btn btn-outline-neon position-relative">
+                    <i class="bi bi-heart"></i>
+                    <span class="badge bg-danger position-absolute top-0 start-100 translate-middle" id="wishlistCount">0</span>
+                    <span class="d-lg-none ms-2">Wishlist</span>
+                </a>
+                <a href="cart.html" class="btn btn-neon position-relative">
+                    <i class="bi bi-cart3"></i> Cart
+                    <span class="badge bg-danger position-absolute top-0 start-100 translate-middle" id="cartCount">0</span>
+                </a>
+                <a href="admin-login.html" class="btn btn-outline-neon">
+                    <i class="bi bi-shield-lock"></i>
+                    <span class="d-lg-none ms-2">Admin</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Bottom Navigation (Optional) -->
+<div class="mobile-bottom-nav d-lg-none">
+    <div class="container">
+        <div class="mobile-nav-items">
+            <a href="index.html" class="mobile-nav-item active">
+                <i class="bi bi-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="collections.html" class="mobile-nav-item">
+                <i class="bi bi-collection"></i>
+                <span>Collections</span>
+            </a>
+            <a href="cart.html" class="mobile-nav-item">
+                <i class="bi bi-cart3"></i>
+                <span>Cart</span>
+                <span class="mobile-badge" id="mobileCartCount">0</span>
+            </a>
+            <a href="#" class="mobile-nav-item">
+                <i class="bi bi-search"></i>
+                <span>Search</span>
+            </a>
+            <a href="#" class="mobile-nav-item">
+                <i class="bi bi-person"></i>
+                <span>Account</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+    <!-- Cart Section -->
+    <section class="cart-section py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="cart-header mb-4">
+                        <h1 class="cart-title">Your Shopping Cart</h1>
+                        <p class="cart-subtitle">Review your selected DJ skins</p>
+                    </div>
+                    
+                    <!-- Cart Items -->
+                    <div class="cart-items" id="cartItems">
+                        <!-- Cart items will be loaded here -->
+                        <div class="empty-cart text-center py-5">
+                            <i class="bi bi-cart-x display-1 text-muted mb-4"></i>
+                            <h3 class="text-muted mb-3">Your cart is empty</h3>
+                            <p class="text-muted mb-4">Add some awesome DJ skins to get started!</p>
+                            <a href="index.html" class="btn btn-neon-lg">
+                                <i class="bi bi-arrow-left"></i> Continue Shopping
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Cart Actions -->
+                    <div class="cart-actions mt-4">
+                        <div class="d-flex justify-content-between">
+                            <a href="index.html" class="btn btn-outline-neon">
+                                <i class="bi bi-arrow-left"></i> Continue Shopping
+                            </a>
+                            <button class="btn btn-neon" id="updateCart">
+                                <i class="bi bi-arrow-clockwise"></i> Update Cart
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Shipping Calculator -->
+                    <div class="shipping-calculator mt-5">
+                        <div class="card bg-dark border-neon">
+                            <div class="card-body">
+                                <h5 class="card-title mb-3">Estimate Shipping</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Country</label>
+                                        <select class="form-select" id="shippingCountry">
+                                            <option value="US">United States</option>
+                                            <option value="UK">United Kingdom</option>
+                                            <option value="CA">Canada</option>
+                                            <option value="AU">Australia</option>
+                                            <option value="DE">Germany</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">ZIP/Postal Code</label>
+                                        <input type="text" class="form-control" id="shippingZip" placeholder="Enter your code">
+                                    </div>
+                                    <div class="col-12">
+                                        <button class="btn btn-outline-neon w-100" id="calculateShipping">
+                                            Calculate Shipping
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="shipping-results mt-3 d-none" id="shippingResults">
+                                    <div class="alert alert-dark">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Standard Shipping</span>
+                                            <strong>$9.99</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span>Express Shipping</span>
+                                            <strong>$19.99</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <!-- Order Summary -->
+                    <div class="order-summary sticky-top">
+                        <div class="card bg-dark border-neon">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Order Summary</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="summary-details">
+                                    <div class="summary-item d-flex justify-content-between mb-2">
+                                        <span>Subtotal</span>
+                                        <span id="subtotal">$0.00</span>
+                                    </div>
+                                    <div class="summary-item d-flex justify-content-between mb-2">
+                                        <span>Shipping</span>
+                                        <span id="shipping">-</span>
+                                    </div>
+                                    <div class="summary-item d-flex justify-content-between mb-2">
+                                        <span>Discount</span>
+                                        <span class="text-neon" id="discount">$0.00</span>
+                                    </div>
+                                    <hr class="border-neon">
+                                    <div class="summary-total d-flex justify-content-between align-items-center mb-4">
+                                        <h5 class="mb-0">Total</h5>
+                                        <h3 class="mb-0 text-neon" id="totalAmount">$0.00</h3>
+                                    </div>
+                                    
+                                    <!-- Promo Code -->
+                                    <div class="promo-code mb-4">
+                                        <label class="form-label">Promo Code</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" id="promoCode" placeholder="Enter code">
+                                            <button class="btn btn-neon" id="applyPromo">
+                                                Apply
+                                            </button>
+                                        </div>
+                                        <div class="valid-promo mt-2 d-none" id="validPromo">
+                                            <span class="badge bg-success">DJ15 - 15% discount applied</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Checkout Button -->
+                                    <button class="btn btn-neon-lg w-100 mb-3" id="checkoutBtn" disabled>
+                                        <i class="bi bi-lock"></i> Proceed to Checkout
+                                    </button>
+                                    
+                                    <!-- Payment Methods -->
+                                    <div class="payment-methods text-center">
+                                        <p class="text-muted small mb-2">We accept</p>
+                                        <div class="d-flex justify-content-center gap-2">
+                                            <i class="bi bi-credit-card text-muted fs-4"></i>
+                                            <i class="bi bi-paypal text-muted fs-4"></i>
+                                            <i class="bi bi-apple text-muted fs-4"></i>
+                                            <i class="bi bi-google text-muted fs-4"></i>
+                                        </div>
+                                        <p class="text-muted small mt-2">Secure encrypted payment</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Security Badge -->
+                        <div class="security-badge mt-3">
+                            <div class="card bg-dark border-success">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-shield-check text-success fs-1 mb-2"></i>
+                                    <h6 class="mb-2">Secure Checkout</h6>
+                                    <p class="small text-muted mb-0">Your payment information is encrypted and secure</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-dark">
+                <div class="modal-header border-neon">
+                    <h5 class="modal-title">Checkout</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Checkout steps will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer (Same as index.html) -->
+    <footer class="dj-footer py-5">
+        <!-- ... existing footer code ... -->
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="cart.js"></script>
+</body>
+</html>

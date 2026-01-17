@@ -1,0 +1,297 @@
+/* admin.css - ADD THESE STYLES TO YOUR EXISTING FILE */
+
+/* Admin Specific Variables */
+:root {
+    --admin-sidebar-width: 250px;
+    --admin-header-height: 70px;
+}
+
+/* Admin Body */
+.admin-body {
+    background: var(--dj-black);
+    color: #fff;
+    font-family: 'Exo 2', sans-serif;
+}
+
+/* Loading Screen */
+#adminLoading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--dj-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.loading-content {
+    text-align: center;
+    max-width: 400px;
+}
+
+.loading-spinner {
+    width: 3rem;
+    height: 3rem;
+    border-width: 0.25em;
+}
+
+/* Admin Navigation */
+.admin-navbar {
+    background: var(--dj-dark);
+    border-bottom: 2px solid var(--dj-neon);
+    padding: 15px 0;
+    height: var(--admin-header-height);
+}
+
+.admin-logo {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(45deg, var(--dj-neon), var(--dj-purple));
+    border-radius: 8px;
+    margin-right: 10px;
+}
+
+/* Sidebar */
+.admin-sidebar {
+    background: var(--dj-dark);
+    min-height: calc(100vh - var(--admin-header-height) - 2rem);
+    border-right: 1px solid var(--dj-light);
+    padding: 0;
+}
+
+.sidebar-sticky {
+    position: sticky;
+    top: 2rem;
+    padding: 0 15px;
+}
+
+.admin-sidebar .nav-link {
+    color: #aaa;
+    padding: 12px 20px;
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 5px;
+}
+
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+    color: var(--dj-neon);
+    background: rgba(0, 255, 157, 0.1);
+    border-left-color: var(--dj-neon);
+}
+
+.admin-sidebar .nav-link i {
+    width: 20px;
+    margin-right: 10px;
+}
+
+/* Main Content */
+.admin-main {
+    padding: 20px;
+    min-height: calc(100vh - var(--admin-header-height));
+}
+
+.admin-section {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.admin-header {
+    margin-bottom: 30px;
+}
+
+.admin-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.admin-subtitle {
+    color: #aaa;
+    font-size: 1.1rem;
+}
+
+/* Cards */
+.admin-card {
+    background: var(--dj-dark);
+    border-radius: 15px;
+    border: 1px solid var(--dj-light);
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.admin-card .card-header {
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid var(--dj-light);
+    padding: 20px;
+}
+
+.admin-card .card-body {
+    padding: 20px;
+}
+
+.admin-card .card-footer {
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid var(--dj-light);
+    padding: 15px 20px;
+}
+
+/* Stats Cards */
+.stats-card {
+    background: var(--dj-dark);
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid var(--dj-light);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.stats-card:hover {
+    border-color: var(--dj-neon);
+    transform: translateY(-5px);
+}
+
+.stats-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.stats-icon.bg-neon { background: var(--dj-neon); color: var(--dj-black); }
+.stats-icon.bg-purple { background: var(--dj-purple); color: white; }
+.stats-icon.bg-blue { background: var(--dj-blue); color: white; }
+.stats-icon.bg-pink { background: var(--dj-pink); color: white; }
+
+.stats-content h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.stats-content p {
+    color: #aaa;
+    margin-bottom: 0;
+}
+
+/* Image Upload */
+.image-upload-area {
+    border: 2px dashed var(--dj-light);
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.image-upload-area:hover {
+    border-color: var(--dj-neon);
+    background: rgba(0, 255, 157, 0.05);
+}
+
+/* Badges */
+.badge.bg-neon {
+    background: var(--dj-neon);
+    color: var(--dj-black);
+}
+
+/* Form Controls */
+.form-control, .form-select {
+    background: var(--dj-dark);
+    border: 1px solid var(--dj-light);
+    color: white;
+}
+
+.form-control:focus, .form-select:focus {
+    background: var(--dj-dark);
+    border-color: var(--dj-neon);
+    box-shadow: 0 0 0 0.25rem rgba(0, 255, 157, 0.25);
+    color: white;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+    padding: 0 15px;
+}
+
+.sidebar-footer .card {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.stats-small p {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.stats-small strong {
+    color: var(--dj-neon);
+}
+
+/* Buttons */
+.btn-neon, .btn-outline-neon {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-neon {
+    background: linear-gradient(45deg, var(--dj-neon), var(--dj-blue));
+    border: none;
+    color: var(--dj-black);
+}
+
+.btn-neon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 255, 157, 0.4);
+    color: var(--dj-black);
+}
+
+.btn-outline-neon {
+    border: 2px solid var(--dj-neon);
+    background: transparent;
+    color: var(--dj-neon);
+}
+
+.btn-outline-neon:hover {
+    background: var(--dj-neon);
+    color: var(--dj-black);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--dj-light);
+        margin-bottom: 20px;
+    }
+    
+    .admin-main {
+        padding: 15px;
+    }
+    
+    .stats-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .admin-title {
+        font-size: 1.8rem;
+    }
+}
